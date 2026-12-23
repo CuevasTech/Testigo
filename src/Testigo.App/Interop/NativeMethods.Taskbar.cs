@@ -314,6 +314,7 @@ internal static unsafe partial class NativeMethods
     public static partial bool DeleteObject(nint obj);
 
     [LibraryImport("comctl32.dll")]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static partial bool InitCommonControlsEx(INITCOMMONCONTROLSEX* init);
 

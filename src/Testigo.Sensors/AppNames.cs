@@ -17,21 +17,40 @@ internal sealed unsafe class AppNames
     /// <summary>
     /// Procesos de Windows cuya descripción no dice nada a casi nadie ("Host Process for Windows
     /// Services"). Clave: ejecutable; valor: nombre que se enseña. Solo valen si el ejecutable está
-    /// en las carpetas de Windows: cualquiera puede llamar "svchost.exe" a su programa.
+    /// donde lo pone Windows: cualquiera puede llamar "svchost.exe" a su programa.
     /// </summary>
     private readonly IReadOnlyDictionary<string, string> _known;
+
+    /// <summary>Esos nombres son de Windows: si otro programa dice llamarse así, sale con su archivo a la vista.</summary>
+    private readonly HashSet<string> _reserved;
     private readonly Dictionary<string, AppName> _names = new(StringComparer.OrdinalIgnoreCase);
     private readonly uint _session = CurrentSession();
 
-    private static readonly string[] s_windowsFolders =
+    /// <summary>
+    /// Carpetas en las que solo escribe Windows o un administrador. En estas vale lo que está justo
+    /// dentro: C:\Windows y System32 tienen subcarpetas (Temp, Tasks, spool...) donde escribe cualquiera.
+    /// </summary>
+    private static readonly string[] s_systemFolders =
     [
-        Folder(Environment.SpecialFolder.Windows, ""),
+        Folder(Environment.SpecialFolder.System, ""),
+        Folder(Environment.SpecialFolder.SystemX86, ""),
+        Folder(Environment.SpecialFolder.Windows, "servicing"),
+    ];
+
+    /// <summary>Y en estas, a cualquier profundidad: la carpeta lleva el número de versión.</summary>
+    private static readonly string[] s_systemTrees =
+    [
+        Folder(Environment.SpecialFolder.Windows, "WinSxS"),
+        Folder(Environment.SpecialFolder.Windows, "UUS"),
         Folder(Environment.SpecialFolder.ProgramFiles, "Windows Defender"),
         Folder(Environment.SpecialFolder.CommonApplicationData, @"Microsoft\Windows Defender\Platform"),
     ];
 
-    public AppNames(IReadOnlyDictionary<string, string>? known = null) =>
+    public AppNames(IReadOnlyDictionary<string, string>? known = null)
+    {
         _known = known ?? new Dictionary<string, string>();
+        _reserved = new HashSet<string>(_known.Values, StringComparer.OrdinalIgnoreCase);
+    }
 
     public AppName Resolve(ProcessImage app)
     {
@@ -60,15 +79,26 @@ internal sealed unsafe class AppNames
 
         string fallback = DisplayText.CleanName(Path.GetFileNameWithoutExtension(app.Image), "?");
         bool readable = path is not null && (app.Session == 0 || app.Session == _session);
-        return new AppName(readable ? DisplayText.CleanName(FileDescription.Read(path!), fallback) : fallback, app.Image);
+        string text = readable ? DisplayText.CleanName(FileDescription.Read(path!), fallback) : fallback;
+        return new AppName(_reserved.Contains(text) ? $"{text} ({DisplayText.CleanName(app.Image, "?")})" : text, app.Image);
     }
 
     /// <summary>
-    /// "System" o "Registry" no tienen archivo. Un proceso con ese nombre y con archivo es otra cosa.
+    /// "System" o "Registry" no tienen archivo, y eso lo dice Windows. Un proceso con ese nombre y
+    /// con archivo, o cuya ruta no se ha podido saber, es otra cosa.
     /// </summary>
-    internal static bool IsFromWindows(ProcessImage app, string? localPath) => app.DevicePath is null
-        ? !app.Image.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
-        : localPath is not null && s_windowsFolders.Any(f => localPath.StartsWith(f, StringComparison.OrdinalIgnoreCase));
+    internal static bool IsFromWindows(ProcessImage app, string? localPath)
+    {
+        if (app.IsInternal)
+        {
+            return true;
+        }
+
+        return localPath is not null
+            && (s_systemFolders.Any(f => localPath.Equals(f + app.Image, StringComparison.OrdinalIgnoreCase))
+                || (s_systemTrees.Any(f => localPath.StartsWith(f, StringComparison.OrdinalIgnoreCase))
+                    && localPath.EndsWith("\\" + app.Image, StringComparison.OrdinalIgnoreCase)));
+    }
 
     private static string Folder(Environment.SpecialFolder folder, string inside) =>
         Path.Combine(Environment.GetFolderPath(folder), inside).TrimEnd('\\') + "\\";
@@ -86,12 +116,13 @@ internal sealed record AppName(string Text, string? Image);
 
 /// <summary>El ejecutable de un proceso.</summary>
 /// <param name="Image">Solo el nombre: "chrome.exe".</param>
-/// <param name="DevicePath">Ruta como la guarda Windows ("\Device\HarddiskVolume3\..."); null si no tiene archivo.</param>
+/// <param name="DevicePath">Ruta como la guarda Windows ("\Device\HarddiskVolume3\..."); null si no tiene archivo o no se pudo saber.</param>
 /// <param name="Session">Sesión de Windows; la 0 es la de los servicios.</param>
-internal sealed record ProcessImage(string Image, string? DevicePath, uint Session)
+/// <param name="IsInternal">Windows ha confirmado que no tiene archivo: es una pieza suya, no un programa.</param>
+internal sealed record ProcessImage(string Image, string? DevicePath, uint Session, bool IsInternal = false)
 {
-    /// <summary>Lo que distingue a una app de otra.</summary>
-    public string Key => DevicePath ?? Image;
+    /// <summary>Lo que distingue a una app de otra. Sin ruta conocida no se mezcla con una pieza de Windows que se llame igual.</summary>
+    public string Key => DevicePath ?? (IsInternal ? Image : Image + "?");
 }
 
 /// <summary>Traduce "\Device\HarddiskVolume3\x.exe" a "C:\x.exe". Las rutas de red no tienen traducción, a propósito.</summary>

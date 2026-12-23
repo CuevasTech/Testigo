@@ -101,21 +101,45 @@ internal sealed unsafe partial class ProcessTable
             image = pid == 4 ? "System" : "?";
         }
 
-        var app = new ProcessImage(image, DevicePath(pid), BinaryPrimitives.ReadUInt32LittleEndian(record[OffsetSession..]));
+        (string? path, bool isInternal) = FindPath(pid);
+        var app = new ProcessImage(image, path, BinaryPrimitives.ReadUInt32LittleEndian(record[OffsetSession..]), isInternal);
         _names[pid] = (created, app);
         return app;
     }
 
-    /// <summary>Ruta del ejecutable, sin abrir el proceso ni el archivo. Vale también para los protegidos.</summary>
-    private static string? DevicePath(int pid)
+    /// <summary>
+    /// Ruta del ejecutable, sin abrir el proceso ni el archivo. Vale también para los protegidos.
+    /// Las piezas de Windows sin archivo ("System", "Registry", la memoria comprimida) contestan bien,
+    /// pero sin ruta: vacío o un nombre suelto. Un fallo no es lo mismo, y no da por buena ninguna.
+    /// </summary>
+    private static (string? Path, bool IsInternal) FindPath(int pid)
     {
-        const int Capacity = 1024;
-        char* path = stackalloc char[Capacity];
-        var query = new SYSTEM_PROCESS_ID_INFORMATION { ProcessId = pid, MaximumLength = Capacity * sizeof(char), Buffer = path };
+        const int Usual = 1024;
+        const int Longest = ushort.MaxValue / sizeof(char);
+        char* small = stackalloc char[Usual];
+        uint status = QueryPath(pid, small, Usual, out string path);
+        if (status == STATUS_INFO_LENGTH_MISMATCH)
+        {
+            fixed (char* large = new char[Longest])
+            {
+                status = QueryPath(pid, large, Longest, out path);
+            }
+        }
+
+        if (status != 0)
+        {
+            return (null, false);
+        }
+
+        return path.Contains('\\') ? (path, false) : (null, true);
+    }
+
+    private static uint QueryPath(int pid, char* buffer, int capacity, out string path)
+    {
+        var query = new SYSTEM_PROCESS_ID_INFORMATION { ProcessId = pid, MaximumLength = (ushort)(capacity * sizeof(char)), Buffer = buffer };
         uint status = NtQuerySystemInformation(SystemProcessIdInformation, &query, (uint)sizeof(SYSTEM_PROCESS_ID_INFORMATION), null);
-        return status == 0 && query.Buffer == path && query.Length is > 0 and <= Capacity * sizeof(char)
-            ? new string(path, 0, query.Length / sizeof(char))
-            : null;
+        path = status == 0 ? new string(buffer, 0, Math.Min(query.Length / sizeof(char), capacity)) : "";
+        return status;
     }
 
     private int Query()
