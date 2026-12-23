@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>Testigo</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>CPU, memoria, disco, red y GPU en la barra de tareas, y qué app los dispara</value></data>
+  <data name="MetricCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="MetricMemory" xml:space="preserve"><value>Memoria</value></data>
+  <data name="MetricDisk" xml:space="preserve"><value>Disco</value></data>
+  <data name="MetricNetwork" xml:space="preserve"><value>Red</value></data>
+  <data name="MetricGpu" xml:space="preserve"><value>GPU</value></data>
+  <data name="ShortMemory" xml:space="preserve"><value>RAM</value></data>
+  <data name="RangeMinute" xml:space="preserve"><value>1 min</value></data>
+  <data name="RangeHour" xml:space="preserve"><value>1 h</value></data>
+  <data name="RangeDay" xml:space="preserve"><value>24 h</value></data>
+  <data name="RangeMinuteName" xml:space="preserve"><value>Último minuto</value></data>
+  <data name="RangeHourName" xml:space="preserve"><value>Última hora</value></data>
+  <data name="RangeDayName" xml:space="preserve"><value>Últimas 24 horas</value></data>
+  <data name="ChartNow" xml:space="preserve"><value>ahora</value></data>
+  <data name="ChartName" xml:space="preserve"><value>{0}, {1}. Ahora: {2}. Máximo: {3}.</value></data>
+  <data name="ChartEmpty" xml:space="preserve"><value>Aún no hay datos de este intervalo</value></data>
+  <data name="DetailMemory" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="DetailProcesses" xml:space="preserve"><value>{0} procesos</value></data>
+  <data name="DetailDisk" xml:space="preserve"><value>{0}, lee {1}, escribe {2}</value></data>
+  <data name="DetailNoGpu" xml:space="preserve"><value>No hay datos de la GPU</value></data>
+  <data name="DetailNoNetwork" xml:space="preserve"><value>Sin conexión</value></data>
+  <data name="NetworkDown" xml:space="preserve"><value>Bajada</value></data>
+  <data name="NetworkUp" xml:space="preserve"><value>Subida</value></data>
+  <data name="AppsMeasuring" xml:space="preserve"><value>Midiendo...</value></data>
+  <data name="LogUnseen" xml:space="preserve"><value>Mientras no mirabas</value></data>
+  <data name="LogTitle" xml:space="preserve"><value>Registro</value></data>
+  <data name="LogEmpty" xml:space="preserve"><value>Por ahora, nada fuera de lo normal.</value></data>
+  <data name="LogNow" xml:space="preserve"><value>Ahora</value></data>
+  <data name="EventDone" xml:space="preserve"><value>{0} al {1} durante {2}</value></data>
+  <data name="EventOngoing" xml:space="preserve"><value>{0} al {1} desde hace {2}</value></data>
+  <data name="CulpritUnknown" xml:space="preserve"><value>No se pudo saber qué app fue</value></data>
+  <data name="OpenTaskManager" xml:space="preserve"><value>Administrador de tareas</value></data>
+  <data name="SettingsTooltip" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="LampOff" xml:space="preserve"><value>normal</value></data>
+  <data name="LampUnseen" xml:space="preserve"><value>hubo un pico que no has visto</value></data>
+  <data name="LampLit" xml:space="preserve"><value>por encima de su límite</value></data>
+  <data name="LampCritical" xml:space="preserve"><value>por encima de su límite desde hace más de 5 minutos</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>¿Arrancar con Windows?</value></data>
+  <data name="WelcomeBody" xml:space="preserve"><value>Así el registro no se pierde nada.</value></data>
+  <data name="WelcomeEnable" xml:space="preserve"><value>Sí, arrancar con Windows</value></data>
+  <data name="MenuOpen" xml:space="preserve"><value>Abrir Testigo</value></data>
+  <data name="MenuTaskManager" xml:space="preserve"><value>Administrador de tareas</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="MenuStartup" xml:space="preserve"><value>Iniciar con Windows</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Salir</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="SectionBar" xml:space="preserve"><value>Barra de tareas</value></data>
+  <data name="SectionAlerts" xml:space="preserve"><value>Piloto y registro</value></data>
+  <data name="SectionGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="SectionAbout" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="PlacementHeader" xml:space="preserve"><value>Dónde se muestra</value></data>
+  <data name="PlacementTaskbar" xml:space="preserve"><value>En la barra de tareas</value></data>
+  <data name="PlacementTray" xml:space="preserve"><value>Icono junto al reloj</value></data>
+  <data name="PlacementUnavailable" xml:space="preserve"><value>Ahora mismo no cabe en la barra de tareas, así que se muestra como icono junto al reloj.</value></data>
+  <data name="NotSaved" xml:space="preserve"><value>No se han podido guardar los ajustes. Comprueba que hay espacio en el disco.</value></data>
+  <data name="MetricsHeader" xml:space="preserve"><value>Qué se muestra</value></data>
+  <data name="StyleHeader" xml:space="preserve"><value>Aspecto</value></data>
+  <data name="StyleColumnsAndNumbers" xml:space="preserve"><value>Columnas y números</value></data>
+  <data name="StyleNumbers" xml:space="preserve"><value>Solo números</value></data>
+  <data name="StyleColumns" xml:space="preserve"><value>Solo columnas</value></data>
+  <data name="RefreshHeader" xml:space="preserve"><value>Actualizar cada</value></data>
+  <data name="RefreshSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="UnitsHeader" xml:space="preserve"><value>Velocidad de la red</value></data>
+  <data name="UnitsBits" xml:space="preserve"><value>Mbps</value></data>
+  <data name="UnitsBytes" xml:space="preserve"><value>MB/s</value></data>
+  <data name="AlertsDesc" xml:space="preserve"><value>El piloto se enciende cuando un recurso pasa de su límite. Si dura 10 segundos o más, queda en el registro con la app que lo causó.</value></data>
+  <data name="ThresholdName" xml:space="preserve"><value>Límite de {0}</value></data>
+  <data name="ClearHeader" xml:space="preserve"><value>Borrar el registro y el historial</value></data>
+  <data name="ClearDesc" xml:space="preserve"><value>Se guardan 7 días de registro y 24 horas de gráfico, solo en este equipo.</value></data>
+  <data name="ClearButton" xml:space="preserve"><value>Borrar</value></data>
+  <data name="ClearConfirm" xml:space="preserve"><value>Sí, borrar todo</value></data>
+  <data name="ClearFailed" xml:space="preserve"><value>No se ha podido borrar del todo. Prueba otra vez.</value></data>
+  <data name="ClearDone" xml:space="preserve"><value>Borrado</value></data>
+  <data name="StartupHeader" xml:space="preserve"><value>Iniciar con Windows</value></data>
+  <data name="StartupBlockedUser" xml:space="preserve"><value>Lo desactivaste en Windows. Actívalo en Configuración &gt; Aplicaciones &gt; Inicio.</value></data>
+  <data name="StartupBlockedPolicy" xml:space="preserve"><value>Lo controla tu organización.</value></data>
+  <data name="LanguageHeader" xml:space="preserve"><value>Idioma</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>El de Windows</value></data>
+  <data name="RestartTitle" xml:space="preserve"><value>El idioma cambiará al reiniciar Testigo.</value></data>
+  <data name="RestartNow" xml:space="preserve"><value>Reiniciar ahora</value></data>
+  <data name="AboutDesc" xml:space="preserve"><value>Gratis y de código abierto (GPL-3.0). No se conecta a Internet.</value></data>
+  <data name="AboutSource" xml:space="preserve"><value>Código en GitHub</value></data>
+  <data name="LogsHeader" xml:space="preserve"><value>Registros técnicos</value></data>
+  <data name="LogsButton" xml:space="preserve"><value>Abrir carpeta</value></data>
+  <data name="On" xml:space="preserve"><value>Activado</value></data>
+  <data name="Off" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="ProcDefender" xml:space="preserve"><value>Microsoft Defender</value></data>
+  <data name="ProcServices" xml:space="preserve"><value>Servicios de Windows</value></data>
+  <data name="ProcSystem" xml:space="preserve"><value>Sistema de Windows</value></data>
+  <data name="ProcCompression" xml:space="preserve"><value>Memoria comprimida</value></data>
+  <data name="ProcVirtualMachine" xml:space="preserve"><value>Máquina virtual (WSL, Docker)</value></data>
+  <data name="ProcUpdate" xml:space="preserve"><value>Windows Update</value></data>
+  <data name="ProcSearch" xml:space="preserve"><value>Búsqueda de Windows</value></data>
+  <data name="ProcDesktop" xml:space="preserve"><value>Escritorio de Windows</value></data>
+</root>

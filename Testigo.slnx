@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Testigo.App/Testigo.App.csproj" />
+    <Project Path="src/Testigo.Core/Testigo.Core.csproj" />
+    <Project Path="src/Testigo.Sensors/Testigo.Sensors.csproj" />
+  </Folder>
+</Solution>

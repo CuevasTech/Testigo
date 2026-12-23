@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>Testigo</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>CPU, memory, disk, network and GPU in your taskbar, and which app is behind the spikes</value></data>
+  <data name="MetricCpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="MetricMemory" xml:space="preserve"><value>Memory</value></data>
+  <data name="MetricDisk" xml:space="preserve"><value>Disk</value></data>
+  <data name="MetricNetwork" xml:space="preserve"><value>Network</value></data>
+  <data name="MetricGpu" xml:space="preserve"><value>GPU</value></data>
+  <data name="ShortMemory" xml:space="preserve"><value>RAM</value></data>
+  <data name="RangeMinute" xml:space="preserve"><value>1 min</value></data>
+  <data name="RangeHour" xml:space="preserve"><value>1 h</value></data>
+  <data name="RangeDay" xml:space="preserve"><value>24 h</value></data>
+  <data name="RangeMinuteName" xml:space="preserve"><value>Last minute</value></data>
+  <data name="RangeHourName" xml:space="preserve"><value>Last hour</value></data>
+  <data name="RangeDayName" xml:space="preserve"><value>Last 24 hours</value></data>
+  <data name="ChartNow" xml:space="preserve"><value>now</value></data>
+  <data name="ChartName" xml:space="preserve"><value>{0}, {1}. Now: {2}. Peak: {3}.</value></data>
+  <data name="ChartEmpty" xml:space="preserve"><value>No data for this range yet</value></data>
+  <data name="DetailMemory" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="DetailProcesses" xml:space="preserve"><value>{0} processes</value></data>
+  <data name="DetailDisk" xml:space="preserve"><value>{0}, reads {1}, writes {2}</value></data>
+  <data name="DetailNoGpu" xml:space="preserve"><value>No GPU data</value></data>
+  <data name="DetailNoNetwork" xml:space="preserve"><value>Not connected</value></data>
+  <data name="NetworkDown" xml:space="preserve"><value>Download</value></data>
+  <data name="NetworkUp" xml:space="preserve"><value>Upload</value></data>
+  <data name="AppsMeasuring" xml:space="preserve"><value>Measuring...</value></data>
+  <data name="LogUnseen" xml:space="preserve"><value>While you were away</value></data>
+  <data name="LogTitle" xml:space="preserve"><value>Log</value></data>
+  <data name="LogEmpty" xml:space="preserve"><value>Nothing unusual so far.</value></data>
+  <data name="LogNow" xml:space="preserve"><value>Now</value></data>
+  <data name="EventDone" xml:space="preserve"><value>{0} at {1} for {2}</value></data>
+  <data name="EventOngoing" xml:space="preserve"><value>{0} at {1} for the last {2}</value></data>
+  <data name="CulpritUnknown" xml:space="preserve"><value>Could not tell which app it was</value></data>
+  <data name="OpenTaskManager" xml:space="preserve"><value>Task Manager</value></data>
+  <data name="SettingsTooltip" xml:space="preserve"><value>Settings</value></data>
+  <data name="LampOff" xml:space="preserve"><value>normal</value></data>
+  <data name="LampUnseen" xml:space="preserve"><value>there was a spike you have not seen</value></data>
+  <data name="LampLit" xml:space="preserve"><value>over its limit</value></data>
+  <data name="LampCritical" xml:space="preserve"><value>over its limit for more than 5 minutes</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Start with Windows?</value></data>
+  <data name="WelcomeBody" xml:space="preserve"><value>That way the log does not miss anything.</value></data>
+  <data name="WelcomeEnable" xml:space="preserve"><value>Yes, start with Windows</value></data>
+  <data name="MenuOpen" xml:space="preserve"><value>Open Testigo</value></data>
+  <data name="MenuTaskManager" xml:space="preserve"><value>Task Manager</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="MenuStartup" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="SectionBar" xml:space="preserve"><value>Taskbar</value></data>
+  <data name="SectionAlerts" xml:space="preserve"><value>Light and log</value></data>
+  <data name="SectionGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="SectionAbout" xml:space="preserve"><value>About</value></data>
+  <data name="PlacementHeader" xml:space="preserve"><value>Where it shows</value></data>
+  <data name="PlacementTaskbar" xml:space="preserve"><value>In the taskbar</value></data>
+  <data name="PlacementTray" xml:space="preserve"><value>Icon next to the clock</value></data>
+  <data name="PlacementUnavailable" xml:space="preserve"><value>It does not fit in the taskbar right now, so it shows as an icon next to the clock.</value></data>
+  <data name="NotSaved" xml:space="preserve"><value>Your settings could not be saved. Check that there is free space on the disk.</value></data>
+  <data name="MetricsHeader" xml:space="preserve"><value>What it shows</value></data>
+  <data name="StyleHeader" xml:space="preserve"><value>Look</value></data>
+  <data name="StyleColumnsAndNumbers" xml:space="preserve"><value>Columns and numbers</value></data>
+  <data name="StyleNumbers" xml:space="preserve"><value>Numbers only</value></data>
+  <data name="StyleColumns" xml:space="preserve"><value>Columns only</value></data>
+  <data name="RefreshHeader" xml:space="preserve"><value>Update every</value></data>
+  <data name="RefreshSeconds" xml:space="preserve"><value>{0} s</value></data>
+  <data name="UnitsHeader" xml:space="preserve"><value>Network speed</value></data>
+  <data name="UnitsBits" xml:space="preserve"><value>Mbps</value></data>
+  <data name="UnitsBytes" xml:space="preserve"><value>MB/s</value></data>
+  <data name="AlertsDesc" xml:space="preserve"><value>The light turns on when something goes over its limit. If it lasts 10 seconds or more, it is logged with the app behind it.</value></data>
+  <data name="ThresholdName" xml:space="preserve"><value>{0} limit</value></data>
+  <data name="ClearHeader" xml:space="preserve"><value>Clear the log and history</value></data>
+  <data name="ClearDesc" xml:space="preserve"><value>7 days of log and 24 hours of charts are kept, only on this computer.</value></data>
+  <data name="ClearButton" xml:space="preserve"><value>Clear</value></data>
+  <data name="ClearConfirm" xml:space="preserve"><value>Yes, clear everything</value></data>
+  <data name="ClearFailed" xml:space="preserve"><value>Some data could not be cleared. Try again.</value></data>
+  <data name="ClearDone" xml:space="preserve"><value>Cleared</value></data>
+  <data name="StartupHeader" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="StartupBlockedUser" xml:space="preserve"><value>You turned it off in Windows. Turn it on in Settings &gt; Apps &gt; Startup.</value></data>
+  <data name="StartupBlockedPolicy" xml:space="preserve"><value>Managed by your organization.</value></data>
+  <data name="LanguageHeader" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageAuto" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="RestartTitle" xml:space="preserve"><value>The language will change when Testigo restarts.</value></data>
+  <data name="RestartNow" xml:space="preserve"><value>Restart now</value></data>
+  <data name="AboutDesc" xml:space="preserve"><value>Free and open source (GPL-3.0). It never connects to the internet.</value></data>
+  <data name="AboutSource" xml:space="preserve"><value>Source on GitHub</value></data>
+  <data name="LogsHeader" xml:space="preserve"><value>Technical logs</value></data>
+  <data name="LogsButton" xml:space="preserve"><value>Open folder</value></data>
+  <data name="On" xml:space="preserve"><value>On</value></data>
+  <data name="Off" xml:space="preserve"><value>Off</value></data>
+  <data name="ProcDefender" xml:space="preserve"><value>Microsoft Defender</value></data>
+  <data name="ProcServices" xml:space="preserve"><value>Windows services</value></data>
+  <data name="ProcSystem" xml:space="preserve"><value>Windows system</value></data>
+  <data name="ProcCompression" xml:space="preserve"><value>Compressed memory</value></data>
+  <data name="ProcVirtualMachine" xml:space="preserve"><value>Virtual machine (WSL, Docker)</value></data>
+  <data name="ProcUpdate" xml:space="preserve"><value>Windows Update</value></data>
+  <data name="ProcSearch" xml:space="preserve"><value>Windows Search</value></data>
+  <data name="ProcDesktop" xml:space="preserve"><value>Windows desktop</value></data>
+</root>

@@ -1,0 +1,19 @@
+<Project>
+  <!-- Versiones fijadas en un único sitio (gestión central de paquetes). -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.6.5" />
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK.AI" Version="2.6.5" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK.ML" Version="2.6.5" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK.Search" Version="2.6.5" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK.Widgets" Version="2.6.5" />
+    <PackageVersion Include="Microsoft.Windows.AI.MachineLearning" Version="2.4.89" />
+    <PackageVersion Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
+    <PackageVersion Include="System.Drawing.Common" Version="10.0.15" />
+    <!-- Solo para las herramientas de tools/ (generar iconos e imágenes); no va en la app. -->
+    <PackageVersion Include="Svg.Skia" Version="5.2.3" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+  </ItemGroup>
+</Project>

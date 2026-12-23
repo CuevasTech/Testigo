@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="Testigo.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--
+              Colores de Testigo. Todo es neutro con un punto de petróleo; el ámbar solo aparece
+              cuando un recurso pasa de su umbral, y el rojo cuando dura más de cinco minutos.
+            -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="PanelBrush" Color="#F2262B2B" />
+                    <SolidColorBrush x:Key="PanelLogBrush" Color="#FF1D2222" />
+                    <SolidColorBrush x:Key="SelectedTabBrush" Color="#374040" />
+                    <SolidColorBrush x:Key="HoverTabBrush" Color="#2E3535" />
+                    <SolidColorBrush x:Key="TextBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#C6D0CF" />
+                    <SolidColorBrush x:Key="TraceBrush" Color="#DCE5E4" />
+                    <SolidColorBrush x:Key="TraceFillBrush" Color="#12FFFFFF" />
+                    <SolidColorBrush x:Key="GridBrush" Color="#4B5555" />
+                    <SolidColorBrush x:Key="ThresholdBrush" Color="#7B8785" />
+                    <SolidColorBrush x:Key="TrackBrush" Color="#3B4444" />
+                    <SolidColorBrush x:Key="LampOffBrush" Color="#59635F" />
+                    <SolidColorBrush x:Key="LampBrush" Color="#FFB000" />
+                    <SolidColorBrush x:Key="LampCriticalBrush" Color="#FF6A55" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="PanelBrush" Color="#F5F7F9F8" />
+                    <SolidColorBrush x:Key="PanelLogBrush" Color="#FFE9EEED" />
+                    <SolidColorBrush x:Key="SelectedTabBrush" Color="#DDE5E3" />
+                    <SolidColorBrush x:Key="HoverTabBrush" Color="#EAEFEE" />
+                    <SolidColorBrush x:Key="TextBrush" Color="#10201F" />
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#455654" />
+                    <SolidColorBrush x:Key="TraceBrush" Color="#0C4A4E" />
+                    <SolidColorBrush x:Key="TraceFillBrush" Color="#140C4A4E" />
+                    <SolidColorBrush x:Key="GridBrush" Color="#B9C6C4" />
+                    <SolidColorBrush x:Key="ThresholdBrush" Color="#7F8F8D" />
+                    <SolidColorBrush x:Key="TrackBrush" Color="#D3DCDA" />
+                    <SolidColorBrush x:Key="LampOffBrush" Color="#AEBBB9" />
+                    <SolidColorBrush x:Key="LampBrush" Color="#B86A00" />
+                    <SolidColorBrush x:Key="LampCriticalBrush" Color="#C42B1C" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="PanelBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PanelLogBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="SelectedTabBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="HoverTabBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="TextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="TraceBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="TraceFillBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="GridBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="ThresholdBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="TrackBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <SolidColorBrush x:Key="LampOffBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <SolidColorBrush x:Key="LampBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="LampCriticalBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!-- Botón plano: pestañas de medidas, intervalos, sucesos e iconos del pie. -->
+            <Style x:Key="FlatButtonStyle" BasedOn="{StaticResource DefaultButtonStyle}" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="8,6" />
+                <Setter Property="CornerRadius" Value="5" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+            </Style>
+
+            <Style x:Key="SectionHeaderStyle" BasedOn="{StaticResource BodyStrongTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Margin" Value="1,24,0,6" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

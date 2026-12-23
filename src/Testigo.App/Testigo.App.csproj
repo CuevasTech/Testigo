@@ -1,0 +1,156 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RootNamespace>Testigo</RootNamespace>
+    <AssemblyName>Testigo</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Main propio en Program.cs (instancia única). -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+
+  <!--
+    Dos formas de compilar:
+    - Por defecto: sin paquete, con .NET y Windows App SDK incluidos. Para desarrollar.
+    - Con -p:Packaged=true: paquete MSIX para la Microsoft Store.
+  -->
+  <PropertyGroup Condition="'$(Packaged)' != 'true'">
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <!--
+    Paquete para la Microsoft Store: .NET va dentro del paquete y Windows App SDK se instala
+    desde la Store como dependencia. Sin firmar (la Store firma el paquete al publicarlo) y sin
+    símbolos de depuración. Se genera con:
+      dotnet publish src/Testigo.App -c Release -r win-x64 -p:Platform=x64 -p:Packaged=true
+  -->
+  <PropertyGroup Condition="'$(Packaged)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <AppxBundle>Never</AppxBundle>
+    <UapAppxPackageBuildMode>SideloadOnly</UapAppxPackageBuildMode>
+    <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
+    <GenerateTestArtifacts>false</GenerateTestArtifacts>
+    <AppxPackageDir>$(MSBuildThisFileDirectory)..\..\artifacts\store\</AppxPackageDir>
+  </PropertyGroup>
+
+  <!--
+    Datos de ejemplo y variables TESTIGO_* para hacer capturas: solo al depurar o con -p:Demo=true,
+    nunca en lo que se publica.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' or '$(Demo)' == 'true'">
+    <DefineConstants>$(DefineConstants);DEMO</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Configuration)' != 'Debug' and '$(Demo)' != 'true'">
+    <Compile Remove="DemoProbe.cs" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      Código nativo (Native AOT): sin compilador en marcha ni arranque en frío. Es lo que más
+      ahorra en una app que está siempre abierta. Hace falta «Desarrollo para el escritorio con
+      C++» de Visual Studio.
+    -->
+    <PublishAot>true</PublishAot>
+    <!-- Protección de Windows contra saltos a direcciones manipuladas. -->
+    <ControlFlowGuard>Guard</ControlFlowGuard>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Las DLL de Windows, solo de System32: nunca una con el mismo nombre dejada junto al .exe. -->
+    <LinkerArg Include="/DEPENDENTLOADFLAG:0x800" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Sin hilo aparte para limpiar la memoria: con tan pocos datos no compensa. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <!-- Avisa de las conversiones de WinRT que fallarían en código nativo. -->
+    <CsWinRTAotWarningLevel>2</CsWinRTAotWarningLevel>
+    <!-- Solo los idiomas que tiene la app. -->
+    <SatelliteResourceLanguages>en;es</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\**\*.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="System.Drawing.Common" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" />
+    <!--
+      Windows App SDK 2.x trae por defecto componentes de IA, búsqueda y widgets
+      (onnxruntime, DirectML...) que esta app no usa: se excluyen para no instalar
+      ~100 MB de más ni código innecesario.
+    -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.AI" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.ML" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Search" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Widgets" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.Windows.AI.MachineLearning" ExcludeAssets="all" />
+  </ItemGroup>
+
+  <!--
+    Los archivos de idioma internos de Windows App SDK se limitan a inglés y español
+    (los de la app); en otros idiomas, sus textos internos salen en inglés.
+  -->
+  <Target Name="PruneRuntimeLanguages" AfterTargets="Publish" Condition="'$(PublishDir)' != ''">
+    <ItemGroup>
+      <_LangDirs Include="$([System.IO.Directory]::GetDirectories('$(PublishDir)'))" />
+      <_LangDirsToDelete Include="@(_LangDirs)"
+                         Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)%(Extension)', '^[a-z]{2,3}(-[A-Za-z0-9]+)+$')) and !$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)%(Extension)', '^(en|es)(-|$)', RegexOptions.IgnoreCase))" />
+    </ItemGroup>
+    <RemoveDir Directories="@(_LangDirsToDelete)" />
+  </Target>
+
+  <!--
+    createdump.exe (lo añade .NET para volcados de memoria tras un fallo) no se usa: sin él
+    los fallos siguen llegando a Windows. Se quita porque algunos antivirus lo marcan, ya que
+    puede volcar la memoria de otros procesos.
+  -->
+  <Target Name="ExcludeCreateDump" AfterTargets="ResolveRuntimePackAssets">
+    <ItemGroup>
+      <RuntimePackAsset Remove="@(RuntimePackAsset)" Condition="'%(Filename)%(Extension)' == 'createdump.exe'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="ExcludeCreateDumpFromMsix" AfterTargets="_ComputeAppxPackagePayload">
+    <ItemGroup>
+      <AppxPackagePayload Remove="@(AppxPackagePayload)" Condition="'%(Filename)%(Extension)' == 'createdump.exe'" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Testigo.Core\Testigo.Core.csproj" />
+    <ProjectReference Include="..\Testigo.Sensors\Testigo.Sensors.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+</Project>
